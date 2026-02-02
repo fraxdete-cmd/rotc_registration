@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal - 11RCDG RPDS | SMCTI Tagum</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Military Camo Background -->
+    <div class="camo-background"></div>
+    
+    <!-- Top Navigation Bar -->
+    <nav class="top-nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="army-star">★</div>
+                <div class="brand-text">
+                    <span class="brand-name">11RCDG ADMIN PORTAL</span>
+                    <span class="brand-subtitle">Cadet Registration Management System</span>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Registration</a>
+                <a href="admin.html" class="nav-link active">Admin Portal</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="admin-main-container">
+        <!-- Statistics Dashboard -->
+        <div class="stats-dashboard">
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="totalRegistrations">0</div>
+                    <div class="stat-label">Total Registrations</div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">📅</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="todayRegistrations">0</div>
+                    <div class="stat-label">Registered Today</div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">🎖️</div>
+                <div class="stat-content">
+                    <div class="stat-value">ACTIVE</div>
+                    <div class="stat-label">System Status</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls Panel -->
+        <div class="controls-panel">
+            <div class="search-section">
+                <input type="text" id="searchInput" placeholder="Search by name, rank, AFPSN, or ID..." class="search-input">
+                <button onclick="performSearch()" class="control-btn search-btn">
+                    🔍 Search
+                </button>
+            </div>
+            
+            <div class="action-section">
+                <button onclick="refreshData()" class="control-btn refresh-btn">
+                    ↻ Refresh
+                </button>
+                <button onclick="exportJSON()" class="control-btn export-btn">
+                    📥 Export JSON
+                </button>
+                <button onclick="exportCSV()" class="control-btn export-btn">
+                    📥 Export CSV
+                </button>
+                <button onclick="clearDatabase()" class="control-btn danger-btn">
+                    🗑️ Clear All
+                </button>
+            </div>
+        </div>
+
+        <!-- Records Container -->
+        <div class="records-container">
+            <div class="records-header">
+                <h2>CADET RECORDS</h2>
+                <div class="records-count">
+                    <span id="displayCount">0</span> records
+                </div>
+            </div>
+            
+            <div id="recordsList" class="records-list">
+                <!-- Records will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Detail Modal -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content detail-modal">
+            <div class="modal-header">
+                <h2>CADET DETAILS</h2>
+                <button onclick="closeDetailModal()" class="modal-close">×</button>
+            </div>
+            <div id="modalBody" class="modal-body">
+                <!-- Details will be loaded here -->
+            </div>
+            <div class="modal-actions">
+                <button onclick="deleteCurrentRecord()" class="modal-btn danger">Delete Record</button>
+                <button onclick="closeDetailModal()" class="modal-btn secondary">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <p>&copy; 2026 11RCDG Registration System | Saint Mary's College of Tagum, Inc.</p>
+            <p class="footer-tech">Admin Portal - Secure Database Management</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
